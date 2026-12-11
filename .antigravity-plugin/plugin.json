@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "billdog",
   "displayName": "BillDog",
-  "version": "1.5.0",
-  "description": "Set up paywalls, subscriptions, A/B tests, feature flags and analytics for mobile and web apps from your agent, over the BillDog MCP server.",
+  "version": "1.5.1",
+  "description": "Build & A/B test mobile paywalls, set up iOS/Android/web subscriptions, run CortX AI journeys & messaging, and query MRR & churn across 63 MCP tools.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Check my BillDog project setup and tell me what is missing",
@@ -25,6 +25,7 @@
     "feature-flags",
     "ab-testing",
     "analytics",
+    "cortx-ai",
     "mcp"
   ]
 }

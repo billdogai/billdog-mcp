@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.billdogai/billdog-mcp",
   "title": "BillDog",
-  "description": "Set up paywalls, subscriptions, A/B tests, feature flags and analytics for your app from your agent.",
-  "version": "1.2.0",
+  "description": "Paywalls, in-app subscriptions, A/B tests, CortX AI journeys, flags & MRR analytics (63 MCP tools).",
+  "version": "1.5.1",
   "websiteUrl": "https://billdog.io/docs/mcp-server",
   "repository": {
     "url": "https://github.com/billdogai/billdog-mcp",

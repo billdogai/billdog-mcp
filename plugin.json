@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "billdog",
-  "version": "1.5.0",
-  "description": "Wire BillDog into an app and set up or inspect a project over MCP: products, entitlements, offerings, placements, paywalls, experiments, feature flags, analytics, surveys and journeys. Includes the BillDog MCP server (63 tools, Sign in with BillDog) and five skills: SDK integration, custom (headless) paywall UI, experiments and feature flags, revenue and conversion analysis, and competitor migration.",
+  "version": "1.5.1",
+  "description": "Mobile & web monetization and CortX AI engagement MCP server (63 tools) with 5 SDK skills for iOS, Android, React Native, Flutter, Expo, and web. Generate & A/B test paywalls, configure StoreKit / Google Play / Stripe subscriptions, build CortX AI journeys, campaigns & surveys, manage feature flags, and query MRR, churn & retention.",
   "author": {
     "name": "BillDog",
     "url": "https://billdog.io"
@@ -15,6 +15,7 @@
     "subscriptions",
     "in-app-purchase",
     "analytics",
+    "cortx-ai",
     "revenuecat",
     "superwall",
     "mcp"

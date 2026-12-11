@@ -1,7 +1,7 @@
 {
   "name": "billdog",
-  "version": "1.5.0",
-  "description": "Set up paywalls, subscriptions, A/B tests, feature flags and analytics for mobile and web apps from your agent, over the BillDog MCP server (Sign in with BillDog).",
+  "version": "1.5.1",
+  "description": "Build & A/B test mobile paywalls, set up iOS/Android/web subscriptions, run CortX AI journeys & messaging, and query MRR & churn across 63 MCP tools.",
   "mcpServers": {
     "billdog": {
       "httpUrl": "https://api.billdog.io/mcp"

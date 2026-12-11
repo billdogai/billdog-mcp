@@ -2,10 +2,10 @@
 
 # 🐶 BillDog MCP Server
 
-**Set up and inspect [BillDog](https://billdog.io) paywalls, subscriptions and analytics for your app — from your AI coding agent.**
+**Build and A/B test [BillDog](https://billdog.io) mobile paywalls, set up iOS/Android/web in-app purchases & subscriptions, run [CortX AI](https://billdog.io/cortx) journeys & messaging, and query MRR & churn — from your AI coding agent.**
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/tools-55-2ea44f)](#tools)
+[![Tools](https://img.shields.io/badge/tools-63-2ea44f)](#tools)
 [![Auth](https://img.shields.io/badge/auth-OAuth%202.1%20%2B%20PKCE-0969da)](#sign-in-with-billdog)
 [![Docs](https://img.shields.io/badge/docs-billdog.io-black)](https://billdog.io/docs/mcp-server)
 
@@ -17,9 +17,9 @@
 
 ---
 
-[BillDog](https://billdog.io) is paywalls, in-app purchases, subscriptions, analytics, messaging, surveys and journeys behind one SDK for iOS, Android, React Native, Flutter, Expo and the web. This repository is how AI agents connect to it:
+[BillDog](https://billdog.io) brings together mobile & web paywalls, StoreKit / Google Play / Stripe in-app purchases and subscriptions, A/B tests, feature flags, product analytics, and **[CortX AI](https://billdog.io/cortx)** engagement orchestration (automated journeys, push/in-app/email/SMS/WhatsApp campaigns, and surveys) behind one SDK for iOS, Android, React Native, Flutter, Expo and the web. This repository is how AI agents connect to it:
 
-- **A hosted MCP server.** 63 tools: diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, and query revenue and retention.
+- **A hosted MCP server.** 63 tools: diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, run paywall A/B tests and feature flags, orchestrate CortX AI journeys/campaigns/surveys, and query MRR, churn and retention.
 - **Plugins for Claude Code, Cursor and Antigravity.** The server plus five skills: wiring the SDK into an app, custom (headless) paywall UI, paywall A/B experiments and feature flags, revenue and conversion analysis, and migrating from RevenueCat, Superwall, Adapty and others.
 
 Nothing runs on your machine. The server is hosted by BillDog and every client connects to the same URL.
