@@ -2,12 +2,13 @@
 
 # 🐶 BillDog MCP Server
 
-**Build and A/B test [BillDog](https://billdog.io) mobile paywalls, set up iOS/Android/web in-app purchases & subscriptions, run [CortX AI](https://billdog.io/cortx) journeys & messaging, and query MRR & churn — from your AI coding agent.**
+**Beyond simple paywalls & analytics: [BillDog](https://billdog.io) + [CortX AI](https://billdog.io/cortx) unifies iOS, Android & web in-app purchases, paywall A/B tests, feature flags, automated lifecycle journeys, multi-channel messaging, native surveys, and MRR/churn analytics — from your AI coding agent.**
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](https://modelcontextprotocol.io)
 [![Tools](https://img.shields.io/badge/tools-63-2ea44f)](#tools)
 [![Auth](https://img.shields.io/badge/auth-OAuth%202.1%20%2B%20PKCE-0969da)](#sign-in-with-billdog)
 [![Docs](https://img.shields.io/badge/docs-billdog.io-black)](https://billdog.io/docs/mcp-server)
+[![Glama](https://glama.ai/mcp/servers/billdogai/billdog-mcp/badges/score.svg)](https://glama.ai/mcp/servers/billdogai/billdog-mcp)
 
 `https://api.billdog.io/mcp`
 
@@ -35,7 +36,8 @@ You need a free BillDog account at [billdog.io](https://billdog.io) with at leas
 | **Claude.ai / Claude Desktop** | Settings → Connectors → **Add custom connector** → paste `https://api.billdog.io/mcp` |
 | **Cursor** | Settings → MCP → Add server, or the config below |
 | **VS Code (Copilot)** | Command palette → *MCP: Add Server* → HTTP → paste the URL |
-| **Antigravity** | Add the server to `mcp_config.json` using the config below |
+| **Antigravity** | `agy plugin install https://github.com/billdogai/billdog-mcp` (or add `mcp_config.json` below) |
+| **Cline** | MCP Servers → Remote Servers → Add `https://api.billdog.io/mcp` (Streamable HTTP) |
 | **Windsurf / others** | Any client that supports remote Streamable HTTP servers |
 
 The first time a tool runs, your browser opens **Sign in with BillDog**. That's the whole setup.
@@ -327,3 +329,4 @@ Not sure which one you need? See [choosing an SDK](https://billdog.io/docs/sdk-s
 - 📊 Product analytics: [billdog.io/docs/product-analytics](https://billdog.io/docs/product-analytics)
 - 🧭 Full SDK reference for agents: [billdog.io/SKILL.md](https://billdog.io/SKILL.md)
 - 🐛 Issues: [github.com/billdogai/billdog-mcp/issues](https://github.com/billdogai/billdog-mcp/issues)
+- 🦙 Glama listing: [glama.ai/mcp/servers/billdogai/billdog-mcp](https://glama.ai/mcp/servers/billdogai/billdog-mcp) (browse tools, quality score, and test with MCP Inspector)

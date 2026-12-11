@@ -5,15 +5,15 @@
     "url": "https://billdog.io"
   },
   "metadata": {
-    "description": "BillDog & CortX AI for AI coding agents: paywalls, subscriptions, A/B tests, journeys, analytics, messaging and surveys.",
-    "version": "1.5.1"
+    "description": "Beyond paywalls & analytics: BillDog + CortX AI for AI coding agents — IAPs, A/B tests, lifecycle journeys, messaging, surveys & MRR analytics.",
+    "version": "1.5.2"
   },
   "plugins": [
     {
       "name": "billdog",
       "source": "./",
-      "description": "Build & A/B test mobile paywalls, set up iOS/Android/web subscriptions, run CortX AI journeys & messaging, and query MRR & churn across 63 MCP tools.",
-      "version": "1.5.1",
+      "description": "Beyond paywalls & analytics: BillDog + CortX AI unifies iOS/Android/web IAPs, A/B tests, flags, automated lifecycle journeys & messaging (63 MCP tools).",
+      "version": "1.5.2",
       "category": "development",
       "homepage": "https://billdog.io/docs/mcp-server",
       "keywords": [
