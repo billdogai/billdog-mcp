@@ -19,7 +19,7 @@
 
 [BillDog](https://billdog.io) is paywalls, in-app purchases, subscriptions, analytics, messaging, surveys and journeys behind one SDK for iOS, Android, React Native, Flutter, Expo and the web. This repository is how AI agents connect to it:
 
-- **A hosted MCP server.** 60 tools: diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, and query revenue and retention.
+- **A hosted MCP server.** 63 tools: diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, and query revenue and retention.
 - **Plugins for Claude Code, Cursor and Antigravity.** The server plus five skills: wiring the SDK into an app, custom (headless) paywall UI, paywall A/B experiments and feature flags, revenue and conversion analysis, and migrating from RevenueCat, Superwall, Adapty and others.
 
 Nothing runs on your machine. The server is hosted by BillDog and every client connects to the same URL.
@@ -128,7 +128,7 @@ claude mcp add --transport http billdog https://api.billdog.io/mcp \
 
 ## Tools
 
-**29 read** · **31 write** · *publish* means it changes what live users see and needs the publish permission. On a live project (or one set to always require approval), those changes and any change to an entitlement's products are not applied: the tool returns an `approve_url`, the project's owners and admins are emailed, and an owner or admin approves it in the dashboard.
+**30 read** · **33 write** · *publish* means it changes what live users see and needs the publish permission. On a live project (or one set to always require approval), those changes and any change to an entitlement's products are not applied: the tool returns an `approve_url`, the project's owners and admins are emailed, and an owner or admin approves it in the dashboard.
 Machine-readable list: [`tools.json`](tools.json).
 
 ### Setup & diagnostics
@@ -140,6 +140,9 @@ Machine-readable list: [`tools.json`](tools.json).
 | `get_recent_sdk_activity` | read | Is the app sending data? For the last window_hours (default 24): events by name, purchases and session replays, split into sandbox and production, with has_traffic for each. |
 | `resolve_placement_preview` | read | Dry-run preview of what a client SDK receives when resolving a placement. |
 | `get_sdk_integration_guide` | read | Get the code to add BillDog to an app on one platform: iOS, Android, React Native, Flutter, Expo or web. |
+| `get_onboarding` | read | Get the user's BillDog onboarding setup checklist, current stage, and next steps. |
+| `set_onboarding_stage` | write | Record where the user's app is today (idea, building, live, or web) and return the next steps for that stage. |
+| `contact_support` | write | Send a question or problem to BillDog support (investigates the connected project and replies in chat and by email). |
 
 ### Analytics
 
@@ -293,7 +296,7 @@ skills/                           billdog-integration, billdog-migration, billdo
 server.json                       official MCP Registry entry
 smithery.yaml                     Smithery (stdio bridge via mcp-remote)
 glama.json                        Glama ownership claim
-tools.json                        all 60 tools, grouped, with access level
+tools.json                        all 63 tools, grouped, with access level
 .antigravity-plugin/plugin.json   Antigravity plugin manifest (takes precedence over plugin.json in Antigravity)
 mcp_config.json                   Antigravity MCP config
 rules/AGENTS.md                   Antigravity always-on rule

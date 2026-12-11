@@ -1,6 +1,6 @@
 {
   "server": "https://api.billdog.io/mcp",
-  "count": 60,
+  "count": 63,
   "tools": [
     {
       "name": "get_setup_status",
@@ -33,10 +33,28 @@
       "description": "Use this when adding BillDog to an iOS, Android, React Native, Flutter, Expo or web app, for paywalls, in-app purchases or analytics. Get the code to add BillDog to an app on one platform: a setup snippet carrying this project's public SDK key, and the guide to installing the SDK, identifying the signed-in user, showing a paywall, buying and restoring. Give the user this code rather than writing BillDog SDK calls from memory. If the snippet shows a placeholder, the project has no public key yet: create_public_sdk_key makes one."
     },
     {
+      "name": "get_onboarding",
+      "category": "Setup & diagnostics",
+      "access": "read",
+      "description": "Use this when someone is new to BillDog or asks what to do next to set up paywalls, in-app purchases or analytics. The user's BillDog onboarding: the setup checklist (app, SDK, store, products, paywall, test purchase) with what is done and what is next, their stage (idea, building, live, web), and how to get help. Call it at the start of a conversation with a new user, or when they ask to set up BillDog or what to do next. Some clients show the checklist as a card; then don't repeat it, just help with the next step."
+    },
+    {
+      "name": "set_onboarding_stage",
+      "category": "Setup & diagnostics",
+      "access": "write",
+      "description": "Record where the user's app is today, from their answer: a = just an idea, b = building it with no payments yet, c = live in the App Store / Google Play with in-app purchases, d = web or not a mobile app. Returns the next steps for that stage; the BillDog Onboarding Team emails each step."
+    },
+    {
+      "name": "contact_support",
+      "category": "Setup & diagnostics",
+      "access": "write",
+      "description": "Use this when the user needs help from BillDog support or asks to talk to a person. Send the user's question or problem to BillDog support and return the reply. Support investigates their own project (setup, SDK activity, store connection, purchases, webhooks). Use it when the user asks for help, something is not working and the other tools did not explain it, or they ask for a person. A copy of the reply is emailed to them; replying \"human\" to that email reaches a person."
+    },
+    {
       "name": "run_analytics_query",
       "category": "Analytics",
       "access": "read",
-      "description": "Use this for subscription analytics and mobile app analytics in the connected project: revenue, MRR movement, churn, active subscriptions, retention, funnels and paywall conversion. Run a single analytics report. Returns a ReportResult envelope with columns + rows + optional totals. Properties named like personal data (email, phone, name, token) are refused and email addresses in results are hidden. Available sources: events, revenue, cohorts, notifications, surveys, virtual_currency, subscriptions, paywalls, offerings, products, campaigns, experiments, journeys, customers, subscription_cohorts, subscription_charts (filters.chart: arppu | renewal_rate | billing_issues | plan_changes), revenue_segments (ledger revenue by country/store/platform/product/offering/paywall/placement/experiment arm). Available metrics: totals, timeseries, breakdown, funnel, retention, distribution, top_n, flow, compare, mrr_movement, ab_results, stickiness, ltv_prediction. Call discover_schema first if you need to know which (source, metric) pairings are supported. Reads production data unless sandbox is true; the result says which environment it read."
+      "description": "Use this for subscription analytics and mobile app analytics in the connected project: revenue, MRR movement, churn, active subscriptions, retention, funnels and paywall conversion. Run a single analytics report. Returns a ReportResult envelope with columns + rows + optional totals. Properties named like personal data (email, phone, name, token) are refused and email addresses in results are hidden. Available sources: events, revenue, cohorts, notifications, surveys, virtual_currency, subscriptions, paywalls, offerings, products, campaigns, experiments, journeys, customers, subscription_cohorts, subscription_charts (filters.chart: arppu | renewal_rate | billing_issues | plan_changes), revenue_segments (ledger revenue by country/store/platform/product/offering/paywall/placement/experiment arm). Available metrics: totals, timeseries, breakdown, funnel, retention, distribution, top_n, flow, compare, mrr_movement, ab_results, stickiness, ltv_prediction, score (surveys: NPS / CSAT / PMF), lift (journeys: the journey vs its control group on its lift goal). Call discover_schema first if you need to know which (source, metric) pairings are supported. Reads production data unless sandbox is true; the result says which environment it read."
     },
     {
       "name": "discover_schema",
@@ -336,7 +354,7 @@
       "name": "create_journey",
       "category": "Engagement: surveys, campaigns, journeys, messages",
       "access": "write",
-      "description": "Save a linear journey as a DRAFT (activate it with activate_journey or in the dashboard; branches are built on its canvas). entry_trigger.trigger is one of: signup, app_open, paywall_presented, paywall_dismissed, paywall_purchased, trial_start, trial_ending, subscription_created, subscription_renewed, subscription_cancelled, subscription_expired, billing_issue, survey_completed, inactivity, segment_entered, or custom_event with event_name."
+      "description": "Save a linear journey as a DRAFT (activate it with activate_journey or in the dashboard; branches are built on its canvas). entry_trigger.trigger is one of: signup, app_open, paywall_presented, paywall_dismissed, paywall_purchased, trial_start, trial_ending, subscription_created, subscription_renewed, subscription_cancelled, subscription_expired, billing_issue, survey_completed, organization_created, organization_member_joined (BillDog Auth organizations), inactivity, segment_entered, or custom_event with event_name. app_open fires only when the project has session tracking on (off by default; Project Settings → SDK Config → Sessions): activate_journey refuses a journey that uses app_open (as its trigger, a wait, an event goal or an event check) until an app in the project has sent $app_open in the last 14 days (or, before any app traffic, session tracking is on)."
     },
     {
       "name": "activate_journey",
@@ -360,7 +378,7 @@
       "name": "create_message_template",
       "category": "Engagement: surveys, campaigns, journeys, messages",
       "access": "write",
-      "description": "Use this to write a reusable push notification or in-app message. Save a reusable push or in-app message template (the same kind the dashboard Templates library shows). Use its id as template_id in a journey step."
+      "description": "Use this to write a reusable push notification or in-app message. Save a reusable push, in-app or WhatsApp message template (the same kind the dashboard Templates library shows). Use its id as template_id in a journey step. A WhatsApp template wraps a template Meta has APPROVED on the project's WhatsApp Business Account (Settings → WhatsApp → Sync templates); it is refused otherwise."
     }
   ]
 }
