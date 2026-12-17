@@ -1,12 +1,12 @@
 {
   "server": "https://api.billdog.io/mcp",
-  "count": 63,
+  "count": 64,
   "tools": [
     {
       "name": "get_setup_status",
       "category": "Setup & diagnostics",
       "access": "read",
-      "description": "Use this when a paywall, in-app purchase or subscription integration is not working, or to see what is left to set up. Inspect the setup status of BillDog for this project. Returns an actionable checklist covering SDK keys, platform configuration, analytics ingestion, store credentials, products, entitlements, default offerings, and paywalls."
+      "description": "Use this when a paywall, in-app purchase or subscription integration is not working, or to see what is left to set up. Inspect the setup status of BillDog for this project. Returns an actionable checklist covering SDK keys, platform configuration, analytics ingestion, store credentials, products, entitlements, default offerings, and paywalls. Use search_docs for step-by-step instructions to fix any missing or failing checklist item."
     },
     {
       "name": "get_project",
@@ -30,25 +30,31 @@
       "name": "get_sdk_integration_guide",
       "category": "Setup & diagnostics",
       "access": "read",
-      "description": "Use this when adding BillDog to an iOS, Android, React Native, Flutter, Expo or web app, for paywalls, in-app purchases or analytics. Get the code to add BillDog to an app on one platform: a setup snippet carrying this project's public SDK key, and the guide to installing the SDK, identifying the signed-in user, showing a paywall, buying and restoring. Give the user this code rather than writing BillDog SDK calls from memory. If the snippet shows a placeholder, the project has no public key yet: create_public_sdk_key makes one."
+      "description": "Use this when adding BillDog to an iOS, Android, React Native, Flutter, Expo or web app, for paywalls, in-app purchases or analytics. Get the code to add BillDog to an app on one platform: a setup snippet carrying this project's public SDK key, and the guide to installing the SDK, identifying the signed-in user, showing a paywall, buying and restoring. Give the user this code rather than writing BillDog SDK calls from memory. If the snippet shows a placeholder, the project has no public key for that environment yet: create_public_sdk_key makes one. For deeper SDK APIs, store setup, webhooks, migrations, or error troubleshooting, use search_docs."
+    },
+    {
+      "name": "search_docs",
+      "category": "Setup & diagnostics",
+      "access": "read",
+      "description": "Use this to look up BillDog documentation: SDK APIs, store setup, webhooks, REST API, error codes, paywall design, experiments, journeys, troubleshooting and migration guides. Search BillDog documentation or read a full documentation page in Markdown. Pass `query` to search and get ranked excerpts with doc paths, or pass `path` (for example \"/docs/mcp-server\" or \"/api-contract/error-codes\") to read the full page. For project-specific SDK install snippets carrying this project's public key, prefer get_sdk_integration_guide."
     },
     {
       "name": "get_onboarding",
       "category": "Setup & diagnostics",
       "access": "read",
-      "description": "Use this when someone is new to BillDog or asks what to do next to set up paywalls, in-app purchases or analytics. The user's BillDog onboarding: the setup checklist (app, SDK, store, products, paywall, test purchase) with what is done and what is next, their stage (idea, building, live, web), and how to get help. Call it at the start of a conversation with a new user, or when they ask to set up BillDog or what to do next. Some clients show the checklist as a card; then don't repeat it, just help with the next step."
+      "description": "Use this when someone is new to BillDog or asks what to do next to set up paywalls, in-app purchases or analytics. The user's BillDog onboarding: the setup checklist that fits their goal, with what is done and what is next, their stage (idea, building, live, web), and how to get help. Paywalls: app, SDK, store, products, paywall, test purchase. Analytics: app, SDK, first own event, first report, go live, plus two optional steps (what to capture, identifying users) that never block. Call it at the start of a conversation with a new user, or when they ask to set up BillDog or what to do next. Pair with search_docs when the user asks how a checklist step works. Some clients show the checklist as a card; then don't repeat it, just help with the next step."
     },
     {
       "name": "set_onboarding_stage",
       "category": "Setup & diagnostics",
       "access": "write",
-      "description": "Record where the user's app is today, from their answer: a = just an idea, b = building it with no payments yet, c = live in the App Store / Google Play with in-app purchases, d = web or not a mobile app. Returns the next steps for that stage; the BillDog Onboarding Team emails each step."
+      "description": "Record where the user's app is today, what they want from BillDog, or both. stage, from their answer: a = just an idea, b = building it with no payments yet, c = live in the App Store / Google Play with in-app purchases, d = web or not a mobile app. goal: paywalls (selling subscriptions or in-app purchases) or analytics (product analytics only); it picks the setup checklist, here and in the dashboard. Returns the checklist and next steps. A stage brings that stage's first email from the BillDog Onboarding Team; a goal alone sends nothing."
     },
     {
       "name": "contact_support",
       "category": "Setup & diagnostics",
       "access": "write",
-      "description": "Use this when the user needs help from BillDog support or asks to talk to a person. Send the user's question or problem to BillDog support and return the reply. Support investigates their own project (setup, SDK activity, store connection, purchases, webhooks). Use it when the user asks for help, something is not working and the other tools did not explain it, or they ask for a person. A copy of the reply is emailed to them; replying \"human\" to that email reaches a person."
+      "description": "Use this when the user needs help from BillDog support that search_docs and project diagnostic tools did not resolve, or asks to talk to a person. For how-to, SDK, store setup, or error-code questions, check search_docs and get_setup_status first. Send the user's question or problem to BillDog support and return the reply. Support investigates their own project (setup, SDK activity, store connection, purchases, webhooks). Use it when docs and diagnostic tools did not explain the problem, for account or billing issues, or whenever they ask for a person. A copy of the reply is emailed to them; replying \"human\" to that email reaches a person."
     },
     {
       "name": "run_analytics_query",
@@ -348,7 +354,7 @@
       "name": "list_journeys",
       "category": "Engagement: surveys, campaigns, journeys, messages",
       "access": "read",
-      "description": "List all customer onboarding and engagement journeys with their sequence of steps."
+      "description": "List all customer onboarding and engagement journeys with their sequence of steps and their run counts (entries, in journey, completions, exits, failed) for production and sandbox."
     },
     {
       "name": "create_journey",

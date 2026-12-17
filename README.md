@@ -5,7 +5,7 @@
 **Beyond simple paywalls & analytics: [BillDog](https://billdog.io) + [CortX AI](https://billdog.io/cortx) unifies iOS, Android & web in-app purchases, paywall A/B tests, feature flags, automated lifecycle journeys, multi-channel messaging, native surveys, and MRR/churn analytics — from your AI coding agent.**
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/tools-63-2ea44f)](#tools)
+[![Tools](https://img.shields.io/badge/tools-64-2ea44f)](#tools)
 [![Auth](https://img.shields.io/badge/auth-OAuth%202.1%20%2B%20PKCE-0969da)](#sign-in-with-billdog)
 [![Docs](https://img.shields.io/badge/docs-billdog.io-black)](https://billdog.io/docs/mcp-server)
 [![Glama](https://glama.ai/mcp/servers/billdogai/billdog-mcp/badges/score.svg)](https://glama.ai/mcp/servers/billdogai/billdog-mcp)
@@ -20,7 +20,8 @@
 
 [BillDog](https://billdog.io) brings together mobile & web paywalls, StoreKit / Google Play / Stripe in-app purchases and subscriptions, A/B tests, feature flags, product analytics, and **[CortX AI](https://billdog.io/cortx)** engagement orchestration (automated journeys, push/in-app/email/SMS/WhatsApp campaigns, and surveys) behind one SDK for iOS, Android, React Native, Flutter, Expo and the web. This repository is how AI agents connect to it:
 
-- **A hosted MCP server.** 63 tools: diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, run paywall A/B tests and feature flags, orchestrate CortX AI journeys/campaigns/surveys, and query MRR, churn and retention.
+- **A hosted MCP server.** 64 tools: search live BillDog docs, diagnose an integration, record the app's bundle ID and package name, build the product catalog, design and publish paywalls, run paywall A/B tests and feature flags, orchestrate CortX AI journeys/campaigns/surveys, and query MRR, churn and retention.
+- **Public docs-only MCP server (no account required).** Connect `https://docs.billdog.io/mcp` from Claude, ChatGPT, Cursor, VS Code, or Antigravity to search and read all BillDog docs with zero authentication.
 - **Plugins for Claude Code, Cursor and Antigravity.** The server plus five skills: wiring the SDK into an app, custom (headless) paywall UI, paywall A/B experiments and feature flags, revenue and conversion analysis, and migrating from RevenueCat, Superwall, Adapty and others.
 
 Nothing runs on your machine. The server is hosted by BillDog and every client connects to the same URL.
@@ -111,6 +112,16 @@ claude mcp add --transport http billdog https://api.billdog.io/mcp \
 > [!IMPORTANT]
 > `bd_public_…` and `bd_secret_…` keys are **SDK keys** for your app and won't work here. The server tells you so if you paste one.
 
+### Public Documentation MCP Server (no account required)
+
+If you only want to query BillDog's SDK guides, store setup steps, webhooks, REST API contract, error codes, and troubleshooting fixes without creating an account or signing in, connect to:
+
+```
+https://docs.billdog.io/mcp
+```
+
+It exposes `search_docs` (hybrid full-text + semantic search and full-page Markdown reads) with **zero authentication**. To inspect or configure your own BillDog project, use `https://api.billdog.io/mcp` instead (which already includes `search_docs`).
+
 ## What you can ask
 
 > *"Why isn't my paywall showing on iOS?"*
@@ -130,7 +141,7 @@ claude mcp add --transport http billdog https://api.billdog.io/mcp \
 
 ## Tools
 
-**30 read** · **33 write** · *publish* means it changes what live users see and needs the publish permission. On a live project (or one set to always require approval), those changes and any change to an entitlement's products are not applied: the tool returns an `approve_url`, the project's owners and admins are emailed, and an owner or admin approves it in the dashboard.
+**31 read** · **33 write** · *publish* means it changes what live users see and needs the publish permission. On a live project (or one set to always require approval), those changes and any change to an entitlement's products are not applied: the tool returns an `approve_url`, the project's owners and admins are emailed, and an owner or admin approves it in the dashboard.
 Machine-readable list: [`tools.json`](tools.json).
 
 ### Setup & diagnostics
@@ -142,6 +153,7 @@ Machine-readable list: [`tools.json`](tools.json).
 | `get_recent_sdk_activity` | read | Is the app sending data? For the last window_hours (default 24): events by name, purchases and session replays, split into sandbox and production, with has_traffic for each. |
 | `resolve_placement_preview` | read | Dry-run preview of what a client SDK receives when resolving a placement. |
 | `get_sdk_integration_guide` | read | Get the code to add BillDog to an app on one platform: iOS, Android, React Native, Flutter, Expo or web. |
+| `search_docs` | read | Hybrid full-text and semantic search across BillDog documentation (SDK APIs, store setup, webhooks, REST API, error codes, troubleshooting and migrations), plus full-page or section Markdown reads by path. |
 | `get_onboarding` | read | Get the user's BillDog onboarding setup checklist, current stage, and next steps. |
 | `set_onboarding_stage` | write | Record where the user's app is today (idea, building, live, or web) and return the next steps for that stage. |
 | `contact_support` | write | Send a question or problem to BillDog support (investigates the connected project and replies in chat and by email). |
@@ -298,7 +310,7 @@ skills/                           billdog-integration, billdog-migration, billdo
 server.json                       official MCP Registry entry
 smithery.yaml                     Smithery (stdio bridge via mcp-remote)
 glama.json                        Glama ownership claim
-tools.json                        all 63 tools, grouped, with access level
+tools.json                        all 64 tools, grouped, with access level
 .antigravity-plugin/plugin.json   Antigravity plugin manifest (takes precedence over plugin.json in Antigravity)
 mcp_config.json                   Antigravity MCP config
 rules/AGENTS.md                   Antigravity always-on rule
