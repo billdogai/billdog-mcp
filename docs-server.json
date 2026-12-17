@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.billdogai/billdog-docs-mcp",
+  "title": "BillDog Docs",
+  "description": "Public read-only BillDog docs MCP: SDKs, paywalls, IAPs, webhooks, API contract & fixes (no auth).",
+  "version": "1.0.0",
+  "websiteUrl": "https://billdog.io/docs/mcp-server",
+  "repository": {
+    "url": "https://github.com/billdogai/billdog-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/billdogai/billdog-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://docs.billdog.io/mcp"
+    }
+  ]
+}

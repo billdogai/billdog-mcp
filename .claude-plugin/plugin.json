@@ -1,7 +1,7 @@
 {
   "name": "billdog",
-  "description": "More than paywalls and analytics: BillDog + CortX AI is a unified mobile & web growth platform (63 MCP tools + 5 SDK skills for iOS, Android, React Native, Flutter, Expo, web). Design & A/B test paywalls, configure StoreKit / Google Play / Stripe subscriptions, orchestrate CortX AI lifecycle journeys, multi-channel campaigns & native surveys, manage feature flags, and query MRR, churn & retention.",
-  "version": "1.5.2",
+  "description": "More than paywalls and analytics: BillDog + CortX AI is a unified mobile & web growth platform (64 MCP tools + 5 SDK skills for iOS, Android, React Native, Flutter, Expo, web). Design & A/B test paywalls, configure StoreKit / Google Play / Stripe subscriptions, orchestrate CortX AI lifecycle journeys, multi-channel campaigns & native surveys, manage feature flags, and query MRR, churn & retention.",
+  "version": "1.6.0",
   "author": {
     "name": "BillDog",
     "url": "https://billdog.io"
