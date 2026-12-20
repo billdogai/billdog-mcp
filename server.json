@@ -3,7 +3,7 @@
   "name": "io.github.billdogai/billdog-mcp",
   "title": "BillDog",
   "description": "Beyond paywalls & analytics: BillDog + CortX AI IAPs, A/B tests, journeys & messaging (64 tools).",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "websiteUrl": "https://billdog.io/docs/mcp-server",
   "repository": {
     "url": "https://github.com/billdogai/billdog-mcp",

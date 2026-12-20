@@ -34,11 +34,14 @@ You need a free BillDog account at [billdog.io](https://billdog.io) with at leas
 |---|---|
 | **Claude Code** (plugin, recommended) | `/plugin marketplace add billdogai/billdog-mcp`, then `/plugin install billdog@billdog` |
 | **Claude Code** (server only) | `claude mcp add --transport http billdog https://api.billdog.io/mcp` |
-| **Claude.ai / Claude Desktop** | Settings → Connectors → **Add custom connector** → paste `https://api.billdog.io/mcp` |
+| **Claude.ai / Claude Desktop** | Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → **Add** → **Add custom connector** → paste `https://api.billdog.io/mcp` |
 | **Cursor** | Settings → MCP → Add server, or the config below |
 | **VS Code (Copilot)** | Command palette → *MCP: Add Server* → HTTP → paste the URL |
 | **Antigravity** | `agy plugin install https://github.com/billdogai/billdog-mcp` (or add `mcp_config.json` below) |
+| **Gemini CLI** | `gemini extensions install https://github.com/billdogai/billdog-mcp` |
 | **Cline** | MCP Servers → Remote Servers → Add `https://api.billdog.io/mcp` (Streamable HTTP) |
+| **Perplexity** | Settings → Connectors → + Custom connector → Remote → `https://api.billdog.io/mcp` (OAuth) |
+| **ChatGPT** | Install the BillDog plugin in ChatGPT |
 | **Windsurf / others** | Any client that supports remote Streamable HTTP servers |
 
 The first time a tool runs, your browser opens **Sign in with BillDog**. That's the whole setup.
@@ -98,11 +101,11 @@ The server uses OAuth 2.1 with PKCE and dynamic client registration, so your cli
 1. Your client discovers the authorization server from the server's `401` ([RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)).
 2. It registers itself and opens BillDog in your browser.
 3. You sign in, pick **one project**, and choose what the agent may do.
-4. The agent gets a short-lived token for that project only. It refreshes on its own, and you can disconnect it at any time.
+4. The agent gets a short-lived token for that project only. It refreshes on its own; to disconnect, remove BillDog in your assistant (or contact BillDog support to revoke a lost-device connection).
 
 ### Using a key instead
 
-For scripts, CI, or clients without OAuth, create a key at **[Dashboard → AI Assistant (MCP) Keys](https://billdog.io/dashboard/analytics/api-keys)**. MCP keys start with `bd_mcp_` and are **read-only**.
+For scripts, CI, or clients without OAuth, create a key at **[Dashboard → AI Assistant (MCP) Keys](https://billdog.io/dashboard/mcp-keys)**. MCP keys start with `bd_mcp_` and are **read-only**.
 
 ```bash
 claude mcp add --transport http billdog https://api.billdog.io/mcp \
@@ -136,8 +139,11 @@ It exposes `search_docs` (hybrid full-text + semantic search and full-page Markd
 > *"What was MRR last month and which paywall converts best?"*
 > → `run_analytics_query`
 
+> *"How do I set up Google Play Real-Time Developer Notifications or debug a StoreKit purchase error?"*
+> → `search_docs` (available on both `api.billdog.io/mcp` and the public no-auth `docs.billdog.io/mcp` server) returns matching guides and full Markdown pages.
+
 > *"Migrate this app from RevenueCat."*
-> → the `billdog-migration` skill (Claude Code plugin) rewrites the call sites and recreates the catalog.
+> → the `billdog-migration` skill rewrites the call sites (or runs `npx -y @billdog.io/cli migrate --from revenuecat --dry-run`) and recreates the catalog.
 
 ## Tools
 
@@ -251,13 +257,13 @@ Machine-readable list: [`tools.json`](tools.json).
 | **Nothing goes live by accident** | New products, offerings, placements and paywalls start inactive or as drafts. Publishing, starting experiments, activating journeys, setting the current offering and linking a placement with live traffic need the publish permission. |
 | **No customer contact data** | Email, phone, display name and custom attributes are withheld from every response, and the response says so. |
 | **Audited** | Every write is recorded in the project's audit log, attributed to the agent and the user who connected it. |
-| **Revocable** | Disconnect an agent, or revoke a key, from the dashboard at any time. |
+| **Revocable** | Remove BillDog in your assistant (or contact BillDog support) to revoke an OAuth connection; revoke `bd_mcp_` keys on the MCP keys page at any time. |
 
 ## Claude Code plugin
 
 `/plugin install billdog@billdog` gives you the server plus five skills:
 
-- **`billdog-integration`**: adds the SDK to an app (Web, React Native, Expo, iOS, Android) or diagnoses one that's already wired. It covers the identifier traps (`@billdog.io`, not `@billdog`; `io.billdog`, not `com.billdog`), configuration, placements and a verification checklist.
+- **`billdog-integration`**: adds the SDK to an app (Web, React Native, Expo, iOS, Android, Flutter) or diagnoses one that's already wired. It covers the identifier traps (`@billdog.io`, not `@billdog`; `io.billdog`, not `com.billdog`), configuration, placements and a verification checklist.
 - **`billdog-migration`**: moves an app off RevenueCat, Superwall, Adapty, Mixpanel, Amplitude, OneSignal, Braze, Typeform or SurveyMonkey. It covers both the code and the data.
 - **`billdog-experiments`**: runs paywall A/B experiments and feature flags: create, start, read results, ship the winner, roll a flag out.
 - **`billdog-headless`**: builds a custom paywall screen in the app's own UI (SwiftUI, Compose, React Native, Expo, Flutter, web) or a game engine over REST: fetch the placement's offering, handle holdout, withheld and gated results, buy, and track impressions.
@@ -288,7 +294,7 @@ Installs the server, the five skills above and an always-on rule (`rules/AGENTS.
 | Message | Fix |
 |---|---|
 | *"This is a BillDog SDK key…"* | You pasted a `bd_public_`/`bd_secret_` key. Use Sign in with BillDog, or create a `bd_mcp_` key. |
-| *"This key has MCP access turned off"* | Turn MCP access on for the key on the [MCP keys page](https://billdog.io/dashboard/analytics/api-keys). |
+| *"This key has MCP access turned off"* | Turn MCP access on for the key on the [MCP keys page](https://billdog.io/dashboard/mcp-keys). |
 | *…lacks the `mcp:write` scope* | Keys are read-only. Connect with Sign in with BillDog and allow **Create and edit configuration** (or **Publish and go live** for `mcp:publish`). |
 | Browser didn't open | Run `/mcp` in Claude Code and choose **Authenticate**, or reconnect the connector. |
 | *"Unknown or revoked client_id"* | Remove the BillDog server from your client and add it again. |
@@ -307,15 +313,19 @@ skills/                           billdog-integration, billdog-migration, billdo
 .claude-plugin/marketplace.json   Claude Code marketplace (this repo)
 .claude-plugin/plugin.json        Claude Code plugin manifest
 .mcp.json                         Claude Code MCP config
-server.json                       official MCP Registry entry
+server.json                       official MCP Registry entry (project MCP server)
+docs-server.json                  official MCP Registry entry (public no-auth docs MCP server)
+llms-install.md                   automated client setup guide (Cline & agentic installers)
 smithery.yaml                     Smithery (stdio bridge via mcp-remote)
 glama.json                        Glama ownership claim
+.well-known/agent-tools.json      agent-tools ownership verification
 tools.json                        all 64 tools, grouped, with access level
 .antigravity-plugin/plugin.json   Antigravity plugin manifest (takes precedence over plugin.json in Antigravity)
 mcp_config.json                   Antigravity MCP config
 rules/AGENTS.md                   Antigravity always-on rule
-assets/icon.png                   listing icon
-assets/logo.png                   Antigravity logo (transparent background)
+assets/icon.png                   listing icon (512×512)
+assets/icon-400.png               listing icon (400×400)
+assets/logo.png                   Antigravity / Cursor logo (transparent background)
 ```
 
 ## Use BillDog in your app

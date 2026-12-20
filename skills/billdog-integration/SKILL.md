@@ -1,6 +1,6 @@
 ---
 name: billdog-integration
-description: Wire the BillDog SDK into an app, or diagnose one that is already wired. Use when the user asks to add BillDog, set up paywalls or subscriptions with BillDog, add BillDog analytics/surveys/messaging, fix a BillDog integration that shows nothing, or asks why a BillDog paywall is not appearing.
+description: Wire the BillDog SDK into an iOS, Android, Flutter, React Native, Expo, or Web app, or diagnose an existing integration (StoreKit, Google Play Billing, Stripe). Use when the user asks to add BillDog, set up paywalls or in-app subscriptions with BillDog, add BillDog analytics/surveys/messaging, fix a BillDog integration that shows nothing, or asks why a BillDog paywall is not appearing.
 ---
 
 # Integrating BillDog
@@ -23,9 +23,11 @@ If it is wired, the problem is usually a placement with no linked offering, a
 paywall that isn't published, or a missing `logIn` call, not a missing install. Diagnose first: call the MCP tool
 `get_setup_status`, which returns exactly what is missing with dashboard links.
 
-The CLI is `@billdog.io/cli` on npm; `npx billdog` will fail. Its `doctor` command
-checks the key and the dependency, not the placement, so a pass does not replace
-the checklist at the end.
+The CLI is `@billdog.io/cli` on npm (`npx -y @billdog.io/cli init -y -k <bd_public_key>`,
+or `npx -y @billdog.io/cli doctor`); `npx billdog` will fail. For paywalls in a
+React, Next.js, or Vue web app, pass `-p web` — without it the CLI installs the
+engagement-only package, which has no paywalls. `doctor` checks the key and the
+dependency, not the placement, so a pass does not replace the checklist at the end.
 
 ## Identifiers
 
@@ -139,6 +141,10 @@ This plugin ships the BillDog MCP server (`https://api.billdog.io/mcp`). The
 first call opens "Sign in with BillDog" in the browser; the user picks one
 project and whether you may only read, or also create and publish.
 
+- **Look up docs & platform snippets first:** use `search_docs` for SDK APIs,
+  store setup (App Store Server Notifications V2, Google RTDN, Stripe), webhooks,
+  error codes, and troubleshooting, and `get_sdk_integration_guide` for
+  project-keyed setup code instead of writing SDK calls from memory.
 - **New user? Start with onboarding:** call `get_onboarding` to see where they
   are in setup and the next step for their stage. If it asks for their stage,
   ask where their app is today (idea, building, live in the stores, or web) and

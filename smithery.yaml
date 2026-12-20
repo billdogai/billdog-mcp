@@ -14,7 +14,7 @@ startCommand:
         type: string
         description: >-
           Optional BillDog MCP key (starts with bd_mcp_), from
-          https://billdog.io/dashboard/analytics/api-keys. Leave empty to sign
+          https://billdog.io/dashboard/mcp-keys. Leave empty to sign
           in with BillDog in your browser instead. Keys are read-only; creating
           or publishing configuration needs the sign-in.
   commandFunction: |-

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "billdog",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "More than paywalls and analytics: BillDog + CortX AI is a unified mobile & web growth platform (64 MCP tools + 5 SDK skills for iOS, Android, React Native, Flutter, Expo, web). Design & A/B test paywalls, configure StoreKit / Google Play / Stripe subscriptions, orchestrate CortX AI lifecycle journeys, multi-channel campaigns & native surveys, manage feature flags, and query MRR, churn & retention.",
   "author": {
     "name": "BillDog",
@@ -14,10 +14,25 @@
     "paywalls",
     "subscriptions",
     "in-app-purchase",
+    "entitlements",
+    "storekit",
+    "google-play-billing",
+    "stripe",
+    "ios",
+    "android",
+    "flutter",
+    "react-native",
+    "expo",
+    "ab-testing",
+    "feature-flags",
     "analytics",
+    "journeys",
+    "surveys",
+    "messaging",
     "cortx-ai",
     "revenuecat",
     "superwall",
+    "adapty",
     "mcp"
   ]
 }

@@ -12,10 +12,20 @@ Two halves that are done separately, and confusing them is the usual mistake.
 Find every call into the competitor SDK first (imports, configure/init, user
 identify, purchase, restore, paywall presentation, event tracking) and list
 them before changing anything. Then replace each with the BillDog equivalent
-from the `billdog-integration` skill and https://billdog.io/SKILL.md.
+from the `billdog-integration` skill, `search_docs`, and https://billdog.io/SKILL.md.
 
-BillDog's migration CLI, which automates this as a `git apply`-able patch, is
-not published yet — do not tell the user to `npx` it.
+You can also start with BillDog's migration CLI in dry-run mode (lists matching
+call sites, needs no key, makes no API call, and writes no patch):
+
+```bash
+npx -y @billdog.io/cli migrate --from revenuecat --dry-run
+```
+
+Without `--dry-run`, `migrate` writes a `git apply`-able `billdog-migration.patch`
+using an Anthropic API key (`ANTHROPIC_API_KEY` or `--anthropic-key`) or a
+`billdog login` session, and sends the matching lines of code to Anthropic — ask
+the user before running without `--dry-run`. After `git apply`, replace the old
+SDK's key and dependency and resolve every `TODO BillDog` comment.
 
 Supported sources: RevenueCat, Superwall, Adapty, Mixpanel, Amplitude,
 OneSignal, Braze, Typeform, SurveyMonkey.
