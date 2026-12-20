@@ -2,12 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "billdog",
   "displayName": "BillDog",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Beyond paywalls & analytics: BillDog + CortX AI unifies iOS/Android/web IAPs, A/B tests, flags, automated lifecycle journeys & messaging (64 MCP tools).",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Check my BillDog project setup and tell me what is missing",
-    "Add BillDog to this app and show a paywall at a placement",
+    "Generate a mobile paywall for my app and give me a preview link",
     "Set up a paywall A/B test in BillDog and read its results"
   ],
   "author": {
@@ -22,9 +22,20 @@
     "subscriptions",
     "in-app-purchase",
     "entitlements",
+    "storekit",
+    "google-play-billing",
+    "stripe",
+    "ios",
+    "android",
+    "flutter",
+    "react-native",
+    "expo",
     "feature-flags",
     "ab-testing",
     "analytics",
+    "surveys",
+    "messaging",
+    "journeys",
     "cortx-ai",
     "mcp"
   ]
